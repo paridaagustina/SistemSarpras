@@ -6,7 +6,7 @@ use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\PublicController; // Asumsi ada controller untuk halaman publik
-
+use App\Http\Controllers\JadwalController;
 /*
 |--------------------------------------------------------------------------
 | Rute untuk Publik (Tidak Perlu Login)
@@ -56,7 +56,9 @@ Route::middleware(['auth', 'role:Admin'])->prefix('admin')->group(function () {
     Route::resource('/akun', AkunController::class)->names('admin.akun');
 });
 
-
+Route::middleware(['auth'])->group(function () {
+    Route::resource('jadwal', JadwalController::class);
+});
 /*
 |--------------------------------------------------------------------------
 | Rute untuk MANAJEMEN (Admin & Staff)
